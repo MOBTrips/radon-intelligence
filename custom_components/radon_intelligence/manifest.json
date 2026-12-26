@@ -7,12 +7,16 @@
     "conversation",
     "backup"
   ],
+  "categories": [
+    "sensors.air_quality"
+  ],
   "codeowners": [
     "@MOBTrips"
   ],
   "config_flow": true,
   "dependencies": [
     "frontend",
+    "http",
     "panel_custom",
     "recorder"
   ],
@@ -21,7 +25,7 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/MOBTrips/radon-intelligence/issues",
   "requirements": [
-    "numpy==2.3.2"
+    "numpy>=2.3.2"
   ],
   "version": "0.1.0"
 }

@@ -17,5 +17,3 @@ manage:
       name: Parameters
       selector:
         object: {}
-  response:
-    optional: true
