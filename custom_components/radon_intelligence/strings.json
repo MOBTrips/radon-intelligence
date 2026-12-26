@@ -1,0 +1,393 @@
+{
+  "title": "Radon Intelligence",
+  "config": {
+    "step": {
+      "user": {
+        "title": "User",
+        "description": "Local analysis and measured monitoring. Advanced setup adds equipment limits and report schedules. All homes start in Monitor Only.",
+        "data": {
+          "name": "Home name",
+          "advanced": "Configure equipment safeguards and reporting"
+        }
+      },
+      "monitors": {
+        "title": "Monitors",
+        "description": "Select one active source for each physical monitor. Avoid peaks and duplicate summaries.",
+        "data": {
+          "monitors": "One concentration source per device"
+        }
+      },
+      "rooms": {
+        "title": "Rooms",
+        "description": "{summary}. Verify this room. Window in hours, 0 for instantaneous, 1 for a one-hour moving average, 24 for a one-day source. Optional inputs map roles to entity IDs. Display units are shared by this home.",
+        "data": {
+          "name": "Room name",
+          "floor": "Floor",
+          "window": "Device averaging window in hours",
+          "inputs": "Optional room input mapping",
+          "sensitivity": "Room sensitivity",
+          "units": "Display units"
+        }
+      },
+      "environment": {
+        "title": "Environment",
+        "description": "Check suggestions. Only choose relevant instruments. Use floor and room overrides for shared inputs. Leave optional sources empty when absent.",
+        "data": {
+          "co2": "Co2",
+          "humidity": "Humidity",
+          "temperature": "Temperature",
+          "pressure": "Pressure",
+          "outside_temperature": "Outside Temperature",
+          "outside_humidity": "Outside Humidity",
+          "wind": "Wind",
+          "dew_point": "Dew Point",
+          "barometer": "Barometer",
+          "airflow": "Airflow",
+          "rpm": "Rpm",
+          "aqi": "Aqi",
+          "weather": "Hourly weather provider",
+          "extra": "Additional shared inputs",
+          "floor_inputs": "Inputs by floor name"
+        }
+      },
+      "alerts": {
+        "title": "Alerts",
+        "description": "Watch / Elevated in pCi/L with hours of persistence. More sensitive 1.5 for 2h / 2 for 1h. Standard 2 for 3h / 3 for 2h. Less sensitive 3 for 6h / 3.5 for 3h. All three use immediate High at 4. Recovery defaults to 0.2 below for 60 min. Custom opens an editor. These are monitoring preferences.",
+        "data": {
+          "sensitivity": "Alert profile",
+          "margin": "Recovery margin (pCi/L)",
+          "recovery_min": "Recovery minutes",
+          "notifications": "Persistent notifications",
+          "recovery_notice": "Notify on recovery"
+        }
+      },
+      "custom": {
+        "title": "Custom",
+        "description": "Adjust the settings for this home.",
+        "data": {
+          "watch": "Watch pCi/L",
+          "watch_h": "Watch hours",
+          "elevated": "Elevated pCi/L",
+          "elevated_h": "Elevated hours",
+          "high": "High pCi/L (maximum 4)"
+        }
+      },
+      "learning": {
+        "title": "Learning",
+        "description": "Balanced refreshes every 15 min, Lightweight every 30 and Advanced every 10. All uses available hourly history subject to retention and storage limits.",
+        "data": {
+          "profile": "Performance",
+          "lookback": "Initial history",
+          "retention": "Override retention (days)",
+          "stale": "Maximum source age (minutes)",
+          "budget": "Shared storage budget (MB)"
+        }
+      },
+      "ventilation": {
+        "title": "Ventilation",
+        "description": "Only select a discretionary ventilator. Control is disabled. Existing owners must release equipment before native control. Demand thresholds are independent of measured alerts.",
+        "data": {
+          "switch": "Ventilation switch only • never a mitigation fan",
+          "power": "Ventilator power",
+          "target": "Demand target (pCi/L)",
+          "band": "Demand hysteresis (pCi/L)",
+          "price": "Cost per kWh (0 disables)",
+          "watts": "Running threshold (W)"
+        }
+      },
+      "protection": {
+        "title": "Protection",
+        "description": "Active or unknown interlocks inhibit requests. Connect conflict to an independent signal that is on when the original controller owns the switch. Temperature limits use °C.",
+        "data": {
+          "fireplace": "Fireplace input",
+          "conflict": "Conflict input",
+          "fault": "Fault input",
+          "lockout": "Lockout input",
+          "smoke": "Smoke input",
+          "minimum": "Minimum input",
+          "prepare": "Prepare input",
+          "pm25": "PM25 reading",
+          "pm10": "PM10 reading",
+          "ozone": "OZONE reading",
+          "pollen": "POLLEN reading",
+          "pm25_limit": "PM25 cutoff in configured units",
+          "pm10_limit": "PM10 cutoff in configured units",
+          "ozone_limit": "OZONE cutoff in configured units",
+          "pollen_limit": "POLLEN cutoff in configured units",
+          "rain": "Precipitation",
+          "require_blower": "Require HVAC airflow",
+          "moisture": "Moisture protection",
+          "rain_block": "Rain protection",
+          "drying": "Allow drying demand",
+          "favorable": "Request favorable outdoor air",
+          "priority": "Demand display priority",
+          "aqi_limit": "AQI cutoff",
+          "aqi_margin": "AQI recovery margin",
+          "co2_limit": "CO₂ target (ppm)",
+          "humidity_limit": "Indoor humidity (%)",
+          "gain": "Maximum moisture gain (g/m³)",
+          "dew_max": "Outdoor dew point limit (°C)",
+          "cold": "Cold restriction (°C)",
+          "hot": "Hot restriction (°C)"
+        }
+      },
+      "equipment": {
+        "title": "Equipment",
+        "description": "Example limits only. Verify against your installation. Commissioning requires switch, power, conflict, fireplace, AQI, indoor and outdoor temperature and humidity, rain or weather, and airflow for blower control. Arming is separate.",
+        "data": {
+          "min_on": "Minimum on (minutes)",
+          "min_off": "Minimum off (minutes)",
+          "max_on": "Maximum run (minutes)",
+          "daily": "Daily limit (minutes)",
+          "starts_hour": "Starts per hour",
+          "grace": "Feedback deadline (seconds)",
+          "min_cfm": "Minimum HVAC airflow (CFM)",
+          "external": "Delegate control to an external automation and disable native starts",
+          "commissioned": "I verified the equipment, physical interlocks, limits, balance and combustion safety. This switch controls only discretionary ventilation."
+        }
+      },
+      "occupancy": {
+        "title": "Occupancy",
+        "description": "Optional schedules use the Home Assistant time zone. An occupancy input takes precedence.",
+        "data": {
+          "occupancy": "Shared occupancy",
+          "sleep": "Estimate sleeping-period concentrations",
+          "bed": "Start hour (local)",
+          "wake": "End hour (local)"
+        }
+      },
+      "reports": {
+        "title": "Reports",
+        "description": "Adjust the settings for this home.",
+        "data": {
+          "reports": "Local reports",
+          "morning": "Morning report hour",
+          "evening": "Evening report hour",
+          "repeat_1": "Repeat watch (h)",
+          "repeat_2": "Repeat elevated (h)",
+          "repeat_3": "Repeat high (h)"
+        }
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "No external processing by default. A cloud AI task can send selected aggregates outside your home. Use a dedicated task with no tool access.",
+        "data": {
+          "provider": "Text-only AI task with tools disabled",
+          "share": "Allowed aggregate categories",
+          "auto_ai": "Enhance scheduled reports",
+          "cap": "Daily request cap"
+        }
+      },
+      "consent": {
+        "title": "Consent",
+        "description": "{summary} Consent is reset when editing the options.",
+        "data": {
+          "consent": "Allow these summaries to be sent to this provider"
+        }
+      },
+      "review": {
+        "title": "Review",
+        "description": "{summary}. Verify these settings before saving. You can edit them later using Configure.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid": "Check required sources, distinct devices, names, units, threshold ordering, mapping keys and limits."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "User",
+        "description": "Local analysis and measured monitoring. Advanced setup adds equipment limits and report schedules. All homes start in Monitor Only.",
+        "data": {
+          "name": "Home name",
+          "advanced": "Configure equipment safeguards and reporting"
+        }
+      },
+      "monitors": {
+        "title": "Monitors",
+        "description": "Select one active source for each physical monitor. Avoid peaks and duplicate summaries.",
+        "data": {
+          "monitors": "One concentration source per device"
+        }
+      },
+      "rooms": {
+        "title": "Rooms",
+        "description": "{summary}. Verify this room. Window in hours, 0 for instantaneous, 1 for a one-hour moving average, 24 for a one-day source. Optional inputs map roles to entity IDs. Display units are shared by this home.",
+        "data": {
+          "name": "Room name",
+          "floor": "Floor",
+          "window": "Device averaging window in hours",
+          "inputs": "Optional room input mapping",
+          "sensitivity": "Room sensitivity",
+          "units": "Display units"
+        }
+      },
+      "environment": {
+        "title": "Environment",
+        "description": "Check suggestions. Only choose relevant instruments. Use floor and room overrides for shared inputs. Leave optional sources empty when absent.",
+        "data": {
+          "co2": "Co2",
+          "humidity": "Humidity",
+          "temperature": "Temperature",
+          "pressure": "Pressure",
+          "outside_temperature": "Outside Temperature",
+          "outside_humidity": "Outside Humidity",
+          "wind": "Wind",
+          "dew_point": "Dew Point",
+          "barometer": "Barometer",
+          "airflow": "Airflow",
+          "rpm": "Rpm",
+          "aqi": "Aqi",
+          "weather": "Hourly weather provider",
+          "extra": "Additional shared inputs",
+          "floor_inputs": "Inputs by floor name"
+        }
+      },
+      "alerts": {
+        "title": "Alerts",
+        "description": "Watch / Elevated in pCi/L with hours of persistence. More sensitive 1.5 for 2h / 2 for 1h. Standard 2 for 3h / 3 for 2h. Less sensitive 3 for 6h / 3.5 for 3h. All three use immediate High at 4. Recovery defaults to 0.2 below for 60 min. Custom opens an editor. These are monitoring preferences.",
+        "data": {
+          "sensitivity": "Alert profile",
+          "margin": "Recovery margin (pCi/L)",
+          "recovery_min": "Recovery minutes",
+          "notifications": "Persistent notifications",
+          "recovery_notice": "Notify on recovery"
+        }
+      },
+      "custom": {
+        "title": "Custom",
+        "description": "Adjust the settings for this home.",
+        "data": {
+          "watch": "Watch pCi/L",
+          "watch_h": "Watch hours",
+          "elevated": "Elevated pCi/L",
+          "elevated_h": "Elevated hours",
+          "high": "High pCi/L (maximum 4)"
+        }
+      },
+      "learning": {
+        "title": "Learning",
+        "description": "Balanced refreshes every 15 min, Lightweight every 30 and Advanced every 10. All uses available hourly history subject to retention and storage limits.",
+        "data": {
+          "profile": "Performance",
+          "lookback": "Initial history",
+          "retention": "Override retention (days)",
+          "stale": "Maximum source age (minutes)",
+          "budget": "Shared storage budget (MB)"
+        }
+      },
+      "ventilation": {
+        "title": "Ventilation",
+        "description": "Only select a discretionary ventilator. Control is disabled. Existing owners must release equipment before native control. Demand thresholds are independent of measured alerts.",
+        "data": {
+          "switch": "Ventilation switch only • never a mitigation fan",
+          "power": "Ventilator power",
+          "target": "Demand target (pCi/L)",
+          "band": "Demand hysteresis (pCi/L)",
+          "price": "Cost per kWh (0 disables)",
+          "watts": "Running threshold (W)"
+        }
+      },
+      "protection": {
+        "title": "Protection",
+        "description": "Active or unknown interlocks inhibit requests. Connect conflict to an independent signal that is on when the original controller owns the switch. Temperature limits use °C.",
+        "data": {
+          "fireplace": "Fireplace input",
+          "conflict": "Conflict input",
+          "fault": "Fault input",
+          "lockout": "Lockout input",
+          "smoke": "Smoke input",
+          "minimum": "Minimum input",
+          "prepare": "Prepare input",
+          "pm25": "PM25 reading",
+          "pm10": "PM10 reading",
+          "ozone": "OZONE reading",
+          "pollen": "POLLEN reading",
+          "pm25_limit": "PM25 cutoff in configured units",
+          "pm10_limit": "PM10 cutoff in configured units",
+          "ozone_limit": "OZONE cutoff in configured units",
+          "pollen_limit": "POLLEN cutoff in configured units",
+          "rain": "Precipitation",
+          "require_blower": "Require HVAC airflow",
+          "moisture": "Moisture protection",
+          "rain_block": "Rain protection",
+          "drying": "Allow drying demand",
+          "favorable": "Request favorable outdoor air",
+          "priority": "Demand display priority",
+          "aqi_limit": "AQI cutoff",
+          "aqi_margin": "AQI recovery margin",
+          "co2_limit": "CO₂ target (ppm)",
+          "humidity_limit": "Indoor humidity (%)",
+          "gain": "Maximum moisture gain (g/m³)",
+          "dew_max": "Outdoor dew point limit (°C)",
+          "cold": "Cold restriction (°C)",
+          "hot": "Hot restriction (°C)"
+        }
+      },
+      "equipment": {
+        "title": "Equipment",
+        "description": "Example limits only. Verify against your installation. Commissioning requires switch, power, conflict, fireplace, AQI, indoor and outdoor temperature and humidity, rain or weather, and airflow for blower control. Arming is separate.",
+        "data": {
+          "min_on": "Minimum on (minutes)",
+          "min_off": "Minimum off (minutes)",
+          "max_on": "Maximum run (minutes)",
+          "daily": "Daily limit (minutes)",
+          "starts_hour": "Starts per hour",
+          "grace": "Feedback deadline (seconds)",
+          "min_cfm": "Minimum HVAC airflow (CFM)",
+          "external": "Delegate control to an external automation and disable native starts",
+          "commissioned": "I verified the equipment, physical interlocks, limits, balance and combustion safety. This switch controls only discretionary ventilation."
+        }
+      },
+      "occupancy": {
+        "title": "Occupancy",
+        "description": "Optional schedules use the Home Assistant time zone. An occupancy input takes precedence.",
+        "data": {
+          "occupancy": "Shared occupancy",
+          "sleep": "Estimate sleeping-period concentrations",
+          "bed": "Start hour (local)",
+          "wake": "End hour (local)"
+        }
+      },
+      "reports": {
+        "title": "Reports",
+        "description": "Adjust the settings for this home.",
+        "data": {
+          "reports": "Local reports",
+          "morning": "Morning report hour",
+          "evening": "Evening report hour",
+          "repeat_1": "Repeat watch (h)",
+          "repeat_2": "Repeat elevated (h)",
+          "repeat_3": "Repeat high (h)"
+        }
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "No external processing by default. A cloud AI task can send selected aggregates outside your home. Use a dedicated task with no tool access.",
+        "data": {
+          "provider": "Text-only AI task with tools disabled",
+          "share": "Allowed aggregate categories",
+          "auto_ai": "Enhance scheduled reports",
+          "cap": "Daily request cap"
+        }
+      },
+      "consent": {
+        "title": "Consent",
+        "description": "{summary} Consent is reset when editing the options.",
+        "data": {
+          "consent": "Allow these summaries to be sent to this provider"
+        }
+      },
+      "review": {
+        "title": "Review",
+        "description": "{summary}. Verify these settings before saving. You can edit them later using Configure.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid": "Check required sources, distinct devices, names, units, threshold ordering, mapping keys and limits."
+    }
+  }
+}

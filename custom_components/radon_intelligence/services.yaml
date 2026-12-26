@@ -1,0 +1,21 @@
+manage:
+  name: Manage Radon Intelligence
+  description: Administrative queries, reports, simulations and supervised control. See the local handbook.
+  fields:
+    operation:
+      required: true
+      name: Operation
+      selector:
+        select:
+          options: [homes, snapshot, history, compare, simulate, ask, report, records, revoke, event, relearn, stop, mode, export, archive_page, stage, restore, reset]
+    entry_id:
+      name: Home
+      selector:
+        config_entry:
+          integration: radon_intelligence
+    parameters:
+      name: Parameters
+      selector:
+        object: {}
+  response:
+    optional: true

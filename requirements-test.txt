@@ -1,0 +1,17 @@
+homeassistant==2026.12.3
+home-assistant-frontend==20261125.7
+SQLAlchemy==2.1.9
+fnv-hash-fast==2.0.3
+psutil-home-assistant==0.0.1
+gazetteer-matcher==1.1.0
+hassil==3.13.1
+home-assistant-intents==2026.12.1
+numpy==2.3.2
+aiohasupervisor==0.11.0
+ha-ffmpeg==3.2.2
+infrared-protocols==10.9.0
+pytest
+pytest-asyncio
+playwright
+pillow
+ruff

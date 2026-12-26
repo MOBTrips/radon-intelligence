@@ -1,0 +1,5 @@
+from .entities import generate
+
+
+async def async_setup_entry(hass, entry, async_add_entities):
+    async_add_entities(generate(entry.runtime_data, "binary_sensor"))

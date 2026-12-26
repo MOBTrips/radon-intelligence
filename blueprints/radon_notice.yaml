@@ -1,0 +1,32 @@
+blueprint:
+  name: Radon Intelligence • Local notices
+  description: Select one home. Receive its measured alerts, forecast advisories and diagnostic events in Home Assistant. Disable built-in persistent notices to avoid duplicates.
+  domain: automation
+  homeassistant:
+    min_version: 2026.12.3
+  input:
+    home:
+      name: Monitored home
+      selector:
+        config_entry:
+          integration: radon_intelligence
+    follow_up:
+      name: Optional notification actions
+      description: The text is available as {{ trigger.event.data.message }}.
+      default: []
+      selector:
+        action: {}
+mode: queued
+max: 20
+triggers:
+  - trigger: event
+    event_type: radon_intelligence_notice
+    event_data:
+      entry_id: !input home
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Radon Intelligence
+      message: "{{ trigger.event.data.message }}"
+      notification_id: "radon_{{ trigger.event.data.entry_id }}_{{ trigger.event.data.kind }}"
+  - sequence: !input follow_up

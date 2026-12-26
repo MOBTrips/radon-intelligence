@@ -1,0 +1,27 @@
+{
+  "domain": "radon_intelligence",
+  "name": "Radon Intelligence",
+  "after_dependencies": [
+    "weather",
+    "ai_task",
+    "conversation",
+    "backup"
+  ],
+  "codeowners": [
+    "@MOBTrips"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "panel_custom",
+    "recorder"
+  ],
+  "documentation": "https://github.com/MOBTrips/radon-intelligence#readme",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/MOBTrips/radon-intelligence/issues",
+  "requirements": [
+    "numpy==2.3.2"
+  ],
+  "version": "0.1.0"
+}

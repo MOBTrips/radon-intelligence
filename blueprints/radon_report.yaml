@@ -1,0 +1,30 @@
+blueprint:
+  name: Radon Intelligence • Report delivery
+  description: Forward local summaries to a notification destination of your choice. A report can contain room names and readings.
+  domain: automation
+  homeassistant:
+    min_version: 2026.12.3
+  input:
+    home:
+      name: Monitored home
+      selector:
+        config_entry:
+          integration: radon_intelligence
+    destinations:
+      name: Notification entities
+      selector:
+        entity:
+          domain: notify
+          multiple: true
+mode: queued
+triggers:
+  - trigger: event
+    event_type: radon_intelligence_report
+    event_data:
+      entry_id: !input home
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: !input destinations
+    data:
+      message: "{{ trigger.event.data.text }}"

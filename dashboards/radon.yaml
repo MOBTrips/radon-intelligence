@@ -1,0 +1,36 @@
+title: Radon Intelligence
+views:
+  - title: Home
+    path: radon-home
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Indoor conditions
+          - type: custom:radon-intelligence-card
+            mode: Overview
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        cards:
+          - type: heading
+            heading: Outlook
+          - type: custom:radon-intelligence-card
+            mode: Forecast
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:radon-intelligence-card
+            mode: Exposure
+            grid_options:
+              columns: full
+              rows: auto
+  - title: Equipment
+    path: radon-equipment
+    type: panel
+    cards:
+      - type: custom:radon-intelligence-card
+        mode: Ventilation

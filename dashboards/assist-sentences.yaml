@@ -1,0 +1,8 @@
+language: en
+intents:
+  RadonIntelligenceSummary:
+    data:
+      - sentences:
+          - "What is the radon forecast"
+          - "Give me [a] radon summary"
+          - "How is [the] radon [today]"

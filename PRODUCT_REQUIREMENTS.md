@@ -1,0 +1,24 @@
+# Radon Intelligence • 0.1.0 evaluation scope
+Approved design record. Numbers refer to the interview. Track evidence separately in IMPLEMENTATION_STATUS.md and TEST_RESULTS.md.
+
+1–8. Reusable radon_intelligence custom integration for HACS. Suggested mappings, manual overrides, configurable historical learning up to all usable statistics. Rules and learned per-monitor forecasts for 1/3/6/12/24 hours. Rooms, floors and independent homes. Local by default. Advisory, external demand, opt-in native control and individually authorized experiments.
+
+9–15. Deduplicate active physical monitors and preserve native averaging periods. Optional environmental inputs at room, floor, building and outdoor scopes including weather forecasts as issued. Normalize units, timestamps and gaps. Distinguish unavailable, stale, conflicting and low-coverage inputs. pCi/L and Bq/m³. Latest and 3/6/12/24 hour, 7/30/90/365 day, since-install views.
+
+16–20. Show sensitivity preview. Watch and elevated thresholds in pCi/L with continuous durations in hours: More sensitive 1.5/2 and 2/1, Standard 2/3 and 3/2, Less sensitive 3/6 and 3.5/3, plus Custom. High immediate at 4. Recovery margin 0.2 for one hour. Repeat after 24/12/6 h, escalate immediately. Preserve latches on gaps, restart and model failure. Independent sustained averages, anomalies, forecast advisories and scheduled/observed occupied-period estimates.
+
+21–31. Native devices and entities with advanced diagnostics optional. Dashboard, card, alert blueprints and optional persistent notices. Separate demand, permission, reason, block, power, verified operation, energy, cost and evidence. Native and external ownership mutually exclusive. Initial shadow mode. Preserve existing controllers and allow rollback. Optimize radon subject to equipment, air quality and comfort. Observe historical and ongoing matched periods before tests. Keep house details private.
+
+32–37. Configurable ventilation manager including radon, CO₂, favorable conditions, humidity, required schedule, pre-occupancy and manual demand. Separate target and hysteresis, adaptive recommendations. Off, Monitor Only, Auto, Predictive Auto, Manual On, Vacation, Experiment and Maintenance. Priorities cannot bypass safety. Commission blower, combustion, moisture and power safeguards.
+
+38–44. Validate persistence, seasonal, trend, regularized, nonlinear and ensemble models on future blocks. Prefer simple baselines without reliable improvement. Report MAE, count, coverage, misses, false alarms, actuals, peak, duration, overnight, rolling average and crossing estimates when supported. Matched ventilation scenarios with uncertainty. Nightly training, weekly comparisons, daily drift checks, manual events, retraining and exclusions. Evaluate outcomes as they arrive.
+
+45–50. Local explanations and reports. Optional user-selected Home Assistant AI tasks behind explicit provider-specific consent, scoped payload preview, caching, duplicate suppression, request caps, metadata, revocation and local fallback. No AI commands. Read-only questions in UI and Assist. Scheduled and on-demand reports. Personal speech separate from public distribution.
+
+51–57. Guided setup and options, accessible native management and responsive panel. Overview, monitor, forecast, exposure, ventilation, environment, accuracy, intelligence, comparison and compact card modes with editor. Interactive overlays, annotations, CSV, room comparison, quality and learning views. Isolate multiple homes.
+
+58–64. Recorder plus small private store. 90 days detail, 5 years hourly inputs and ventilation, 2 years forecasts/weather/reports, 90 days AI metadata, permanent summaries/events/results subject to budget. Lightweight/Balanced/Advanced refresh 30/15/10 minutes. Health, maintenance, rollback, resumable imports, backups and redacted diagnostics. Private configuration and data exports, entity remap, granular resets. Restore disarmed. No telemetry. Storage target <50 MB normal, warning 75 MB, 100 MB combined default allocation, target <50 MB compressed increment. Backup advisories 3.5/4/4.5 GB when metadata available. Never change system retention.
+
+65–70. Adaptive moisture, rain, dew point, AQI hysteresis, optional pollutants and fireplace lockout. Predictive activation needs out-of-sample skill AND favorable matched evidence. Minimum on/off, maximum duration, starts/hour, budget, power and blower checks, manual overrides, equipment faults, restart and cancellation. No control of dedicated mitigation. Passive and shadow comparison, historical simulation, bounded opt-in experiments, no intentional exposure increase.
+
+71–78. Local source and manual ZIP with bundled frontend, sanitized HACS source, brand, blueprints, example dashboards, private setup, documentation, checksums and tests. Semantic evaluation release 0.1.0. No installation, hardware actions, publication or licensing decision.
